@@ -72,6 +72,36 @@ layout: default
     display: flex;
 }
 
+#lightbox.loading::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d65d0e;
+    box-shadow: -14px 0 #d65d0e, 14px 0 #d65d0e;
+    animation: lb-dots 1.2s infinite;
+}
+
+#lightbox.loading #lightbox-img {
+    visibility: hidden;
+}
+
+@keyframes lb-dots {
+    0%, 100% {
+        background: rgba(214, 93, 14, 0.25);
+        box-shadow: -14px 0 #d65d0e, 14px 0 rgba(214, 93, 14, 0.25);
+    }
+    33% {
+        background: #d65d0e;
+        box-shadow: -14px 0 rgba(214, 93, 14, 0.25), 14px 0 rgba(214, 93, 14, 0.25);
+    }
+    66% {
+        background: rgba(214, 93, 14, 0.25);
+        box-shadow: -14px 0 rgba(214, 93, 14, 0.25), 14px 0 #d65d0e;
+    }
+}
+
 #lightbox-img {
     max-width: 92vw;
     max-height: 92vh;
@@ -94,6 +124,10 @@ layout: default
 
 #lightbox-close:hover {
     opacity: 1;
+}
+
+#lightbox-close:focus {
+    outline: none;
 }
 </style>
 
@@ -124,9 +158,9 @@ function showRandomPhotos() {
 function initExpandListeners() {
     document.querySelectorAll('img.expandable').forEach(img => {
         img.addEventListener('click', () => {
+            lightbox.classList.add('active', 'loading');
             lightboxImg.src = img.dataset.full;
             lightboxImg.alt = img.dataset.alt;
-            lightbox.classList.add('active');
             document.body.style.overflow = 'hidden';
             closeBtn.focus();
         });
@@ -137,10 +171,14 @@ function initExpandListeners() {
 }
 
 function closeLightbox() {
-    lightbox.classList.remove('active');
+    lightbox.classList.remove('active', 'loading');
     lightboxImg.removeAttribute('src');
     document.body.style.overflow = '';
 }
+
+['load', 'error'].forEach(ev =>
+    lightboxImg.addEventListener(ev, () => lightbox.classList.remove('loading'))
+);
 
 showRandomPhotos();
 initExpandListeners();

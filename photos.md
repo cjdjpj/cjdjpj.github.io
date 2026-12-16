@@ -74,4 +74,6 @@ photos:
   - id: NO_FUSION_1027_001_a1gg2w
   - id: NO_FUSION_1018_016_vamorb
   - id: NO_FUSION_1016_003_cumkhz
+  - id: NO_FUSION_1215_015_2_bxtjfl
+    landscape: true
 ---

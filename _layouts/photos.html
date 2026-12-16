@@ -6,7 +6,7 @@ layout: default
 
 <div class="photo-grid">
     {% for photo in page.photos %}
-    <div class="photo-item">
+    <div class="photo-item{% if photo.landscape %} landscape{% endif %}">
         <img
             src="{{ cdn }}/f_auto,q_auto,w_800,dpr_auto/{{ photo.id }}"
             srcset="
@@ -14,7 +14,7 @@ layout: default
                 {{ cdn }}/f_auto,q_auto,w_800/{{ photo.id }} 800w,
                 {{ cdn }}/f_auto,q_auto,w_1600/{{ photo.id }} 1600w
             "
-            sizes="(max-width: 600px) 50vw, 33vw"
+            sizes="{% if photo.landscape %}(max-width: 600px) 100vw, 66vw{% else %}(max-width: 600px) 50vw, 33vw{% endif %}"
             alt="{{ photo.alt }}"
             loading="lazy"
             class="expandable"
@@ -138,21 +138,28 @@ const closeBtn    = document.getElementById('lightbox-close');
 
 let remainingPool = [];
 
-function checkLandscape(img) {
-    if (img.naturalWidth > 0 && img.naturalWidth > img.naturalHeight) {
-        img.closest('.photo-item').classList.add('landscape');
-    }
-}
-
 function showRandomPhotos() {
     const items = [...document.querySelectorAll('.photo-item')];
+    const BUDGET = 4; // portrait = 1 cell, landscape = 2 cells
 
     if (remainingPool.length < 4) {
         remainingPool = [...items].sort(() => Math.random() - 0.5);
     }
 
+    const picked = [];
+    let cells = 0;
+    for (let i = 0; i < remainingPool.length && cells < BUDGET; ) {
+        const c = remainingPool[i].classList.contains('landscape') ? 2 : 1;
+        if (cells + c <= BUDGET) {
+            picked.push(...remainingPool.splice(i, 1));
+            cells += c;
+        } else {
+            i++;
+        }
+    }
+
     items.forEach(item => item.style.display = 'none');
-    remainingPool.splice(0, 4).forEach(item => item.style.display = '');
+    picked.forEach(item => item.style.display = '');
 }
 
 function initExpandListeners() {
@@ -164,9 +171,6 @@ function initExpandListeners() {
             document.body.style.overflow = 'hidden';
             closeBtn.focus();
         });
-
-        img.addEventListener('load', () => checkLandscape(img));
-        if (img.complete) checkLandscape(img);
     });
 }
 

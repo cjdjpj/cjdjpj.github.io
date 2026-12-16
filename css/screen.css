@@ -230,6 +230,7 @@ hr {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     padding: 8px;
+    grid-auto-flow: dense;
 }
 
 .photo-item {
@@ -239,7 +240,7 @@ hr {
 
 .photo-item.landscape {
     grid-column: span 2;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
 }
 
 .photo-item img {

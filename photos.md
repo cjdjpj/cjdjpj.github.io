@@ -8,7 +8,9 @@ photos:
   - id: NO_FUSION_0516_138_nvn4o1
   - id: NO_FUSION_LIVE_1108_041_o6jf14
   - id: NO_FUSION_1220_085_jbpdpk
+    landscape: true
   - id: NO_FUSION_1220_087_atxcw9
+    landscape: true
   - id: NO_FUSION_0526_051_uju2cp
   - id: NO_FUSION_1104_004_y8wwve
   - id: NO_FUSION_0527_099_urfolu

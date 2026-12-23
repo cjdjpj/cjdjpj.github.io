@@ -85,4 +85,6 @@ photos:
   - id: NO_FUSION_1008_006_cvkxkq
   - id: NO_FUSION_0104_015_ze3xkb
   - id: NO_FUSION_0520_029_rxhpes
+  - id: NO_FUSION_1222_006_qmsfvi
+    landscape: true
 ---
